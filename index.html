@@ -23,6 +23,29 @@ a{color:#a9c4ef;text-decoration:none;font-size:12px}a:hover{color:white;text-dec
 .note{display:flex;justify-content:space-between;gap:18px;margin-top:18px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:#101a2bcc;color:var(--muted);font-size:12px;line-height:1.55}.note strong{color:#d9e4f5}
 @media(max-width:800px){.wrap{width:calc(100% - 22px);padding-top:18px}.grid{grid-template-columns:1fr}.chart{height:390px}.note{flex-direction:column}}
 @media(max-width:420px){.live{font-size:0;padding:9px}.live .dot{margin:0}.chart{height:360px}.cardhead{padding:14px}}
+
+/* Analysis dashboard additions */
+.section{margin-top:26px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px}
+.section-title h2{font-size:19px;margin:0}.section-title p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.analysis-card{min-width:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(180deg,#142238,#0d1727)}
+.analysis-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.analysis-head h3{margin:0;font-size:15px}.analysis-head small{color:var(--muted);font-size:11px}
+.ta-widget{height:300px;padding:8px 10px}.ta-widget .tradingview-widget-container,.ta-widget .tradingview-widget-container__widget{height:100%;width:100%}
+.pill{font-size:10px;border-radius:99px;padding:5px 8px;background:#203149;color:#c9d8ee;border:1px solid #30435e}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.guide{padding:17px;border:1px solid var(--line);border-radius:15px;background:#111c2e}
+.guide h3{margin:0 0 9px;font-size:15px}.guide p,.guide li{font-size:12px;color:#aebbd0;line-height:1.6}.guide ul{padding-left:18px;margin:8px 0 0}
+.signal{display:inline-block;border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;margin-right:5px}
+.bull{background:#123d35;color:#62dfb4}.bear{background:#46252d;color:#ff9ba6}.neutral{background:#3b3421;color:#f2d18a}
+.macro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.macro-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:#111c2e}
+.macro-item strong{font-size:13px;display:block;margin-bottom:6px}.macro-item span{font-size:11px;line-height:1.55;color:var(--muted)}
+.calendar{height:540px;padding:8px}.calendar .tradingview-widget-container,.calendar .tradingview-widget-container__widget{height:100%;width:100%}
+.disclaimer{border:1px solid #66532d;background:#2b2415;color:#e6d5aa;border-radius:12px;padding:13px 15px;font-size:11px;line-height:1.6;margin-top:15px}
+@media(max-width:800px){.analysis-grid,.guide-grid{grid-template-columns:1fr}.macro{grid-template-columns:1fr}.ta-widget{height:330px}.calendar{height:520px}}
+
 </style>
 </head>
 <body>
@@ -49,6 +72,88 @@ a{color:#a9c4ef;text-decoration:none;font-size:12px}a:hover{color:white;text-dec
  </article>
 </section>
 <footer class="note"><div><strong>Data source:</strong> TradingView embedded Symbol Overview widgets. Quotes are in USD per troy ounce.</div><div>Data availability and delay depend on the selected market feed. This dashboard is for monitoring, not investment advice.</div></footer>
+
+<section class="section" id="technical-analysis">
+ <div class="section-title"><div><h2>Technical Analysis</h2><p>TradingView technical ratings, moving averages and oscillator summaries.</p></div><span class="pill">TradingView powered</span></div>
+ <div class="analysis-grid">
+  <article class="analysis-card">
+   <div class="analysis-head"><div><h3>Gold · XAUUSD</h3><small>Technical rating &amp; indicator summary</small></div><span class="pill">1D / selectable</span></div>
+   <div class="ta-widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+    {"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"multiple","locale":"en","colorTheme":"dark"}
+    </script></div></div>
+  </article>
+  <article class="analysis-card">
+   <div class="analysis-head"><div><h3>Silver · XAGUSD</h3><small>Technical rating &amp; indicator summary</small></div><span class="pill">1D / selectable</span></div>
+   <div class="ta-widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+    {"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":"OANDA:XAGUSD","showIntervalTabs":true,"displayMode":"multiple","locale":"en","colorTheme":"dark"}
+    </script></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="market-outlook">
+ <div class="section-title"><div><h2>How to read the market</h2><p>Transparent bullish and bearish conditions — not fabricated live signals.</p></div></div>
+ <div class="guide-grid">
+  <article class="guide">
+   <h3>Gold · scenario checklist</h3>
+   <p><span class="signal bull">Bullish case</span> Strength is more credible when price holds above rising EMA 20 and EMA 50, RSI sustains above 50, and MACD is positive or crosses upward.</p>
+   <ul><li>Potential confirmation: daily close above a recent swing high / resistance.</li><li>Macro tailwinds can include a softer US dollar, falling real yields, or rising safe-haven demand.</li></ul>
+   <p><span class="signal bear">Bearish case</span> Weakness is more credible when price stays below falling EMA 20/50, RSI remains below 50, and MACD is negative.</p>
+   <ul><li>Potential confirmation: daily close below a recent swing low / support.</li><li>Macro headwinds can include a stronger US dollar, rising real yields, or reduced safe-haven demand.</li></ul>
+  </article>
+  <article class="guide">
+   <h3>Silver · scenario checklist</h3>
+   <p><span class="signal bull">Bullish case</span> Look for price above rising EMA 20/50, RSI above 50, positive MACD, and improving industrial-demand sentiment.</p>
+   <ul><li>Potential confirmation: close above a recent swing high / resistance with follow-through.</li><li>Silver may also respond to industrial activity and manufacturing expectations.</li></ul>
+   <p><span class="signal bear">Bearish case</span> Watch for price below falling EMA 20/50, RSI below 50, negative MACD, and weaker industrial-demand expectations.</p>
+   <ul><li>Potential confirmation: close below a recent swing low / support.</li><li>Risk-off moves and a stronger dollar can pressure precious metals.</li></ul>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="support-resistance">
+ <div class="section-title"><div><h2>Support &amp; Resistance workflow</h2><p>Use the live chart to validate levels before making a decision.</p></div></div>
+ <div class="guide-grid">
+  <article class="guide">
+   <h3>Gold · XAUUSD levels</h3>
+   <ul><li><b>Resistance 1:</b> nearest recent daily swing high.</li><li><b>Resistance 2:</b> next visible daily / weekly supply zone.</li><li><b>Support 1:</b> nearest recent daily swing low.</li><li><b>Support 2:</b> next visible daily / weekly demand zone.</li></ul>
+   <p>Check whether the daily candle closes beyond the level; an intraday wick alone is not confirmation.</p>
+   <a href="https://in.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">Open Gold chart and mark levels ↗</a>
+  </article>
+  <article class="guide">
+   <h3>Silver · XAGUSD levels</h3>
+   <ul><li><b>Resistance 1:</b> nearest recent daily swing high.</li><li><b>Resistance 2:</b> next visible daily / weekly supply zone.</li><li><b>Support 1:</b> nearest recent daily swing low.</li><li><b>Support 2:</b> next visible daily / weekly demand zone.</li></ul>
+   <p>Use the same timeframe for both metals when comparing strength; avoid mixing intraday and weekly levels.</p>
+   <a href="https://in.tradingview.com/symbols/XAGUSD/" target="_blank" rel="noopener">Open Silver chart and mark levels ↗</a>
+  </article>
+ </div>
+ <div class="disclaimer">This version does not read the TradingView chart iframe's underlying price series, so it cannot calculate or display exact live support/resistance prices or independently compute RSI, MACD and EMA values. The technical widgets show TradingView's own indicator ratings. The level workflow above explains how to identify and confirm levels on the chart. No automatic BUY / SELL call is generated.</div>
+</section>
+
+<section class="section" id="macro-factors">
+ <div class="section-title"><div><h2>Fundamental &amp; global market factors</h2><p>Use these drivers to frame the bullish and bearish cases for both metals.</p></div></div>
+ <div class="macro">
+  <div class="macro-item"><strong>US dollar (DXY)</strong><span>A stronger dollar often pressures USD-quoted gold and silver; a weaker dollar can support them. Check direction and momentum, not one data point.</span></div>
+  <div class="macro-item"><strong>US Treasury &amp; real yields</strong><span>Rising real yields can increase the opportunity cost of holding non-yielding metals. Falling real yields can be supportive.</span></div>
+  <div class="macro-item"><strong>Inflation &amp; Fed expectations</strong><span>CPI, PCE, jobs data and Federal Reserve guidance can shift rate expectations and move precious metals sharply.</span></div>
+  <div class="macro-item"><strong>Geopolitical risk</strong><span>Escalating uncertainty may increase safe-haven demand, especially for gold. Reassess if risk premiums fade.</span></div>
+  <div class="macro-item"><strong>Industrial demand (silver)</strong><span>Manufacturing, solar, electronics and broader industrial activity matter more to silver than to gold.</span></div>
+  <div class="macro-item"><strong>Positioning &amp; volatility</strong><span>Large speculative positioning, sudden liquidity changes and sharp price gaps can amplify moves in either direction.</span></div>
+ </div>
+</section>
+
+<section class="section" id="economic-calendar">
+ <div class="section-title"><div><h2>US Economic Calendar</h2><p>Watch high-impact releases that can move the dollar, yields, gold and silver.</p></div><span class="pill">TradingView calendar</span></div>
+ <article class="analysis-card">
+  <div class="calendar"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+   {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"0,1","currencyFilter":"USD"}
+   </script></div></div>
+ </article>
+</section>
+
 </main>
 </body>
 </html>
